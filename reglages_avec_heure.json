@@ -1,0 +1,156 @@
+{
+  "attributs": 71,
+  "activites": [
+    "Bed_to_Toilet",
+    "Eating",
+    "Enter_Home",
+    "Leave_Home",
+    "Meal_Preparation",
+    "Relax",
+    "Sleeping",
+    "Wash_Dishes",
+    "Work"
+  ],
+  "protocole": {
+    "validation": "TimeSeriesSplit(n_splits=5, gap=60)",
+    "score": "F1 macro sur les prédictions réunies des 5 découpages",
+    "normalisation": "StandardScaler dans un Pipeline, SVM seulement",
+    "random_state": 0,
+    "n_estimators": 200,
+    "bootstrap": "1000 tirages des jours de test, default_rng(0)"
+  },
+  "noyau_svm_retenu": "SVM gaussien",
+  "modeles": {
+    "arbre": {
+      "grilles": [
+        {
+          "max_depth": [
+            5,
+            10,
+            15,
+            20,
+            30,
+            null
+          ],
+          "min_samples_leaf": [
+            1,
+            2,
+            5,
+            10,
+            20
+          ],
+          "class_weight": [
+            null,
+            "balanced"
+          ]
+        }
+      ],
+      "reglages_retenus": {
+        "max_depth": 15,
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "f1_macro_validation": 0.7839764767376171
+    },
+    "forêt aléatoire": {
+      "grilles": [
+        {
+          "max_features": [
+            "sqrt",
+            0.25,
+            0.5
+          ],
+          "min_samples_leaf": [
+            1,
+            2,
+            5
+          ],
+          "class_weight": [
+            null,
+            "balanced_subsample"
+          ]
+        }
+      ],
+      "reglages_retenus": {
+        "max_features": 0.25,
+        "min_samples_leaf": 2,
+        "class_weight": null
+      },
+      "f1_macro_validation": 0.8158476695413344
+    },
+    "SVM linéaire": {
+      "grilles": [
+        {
+          "svm__C": [
+            0.01,
+            0.1,
+            1,
+            10,
+            100
+          ],
+          "svm__class_weight": [
+            null,
+            "balanced"
+          ]
+        }
+      ],
+      "reglages_retenus": {
+        "svm__C": 1,
+        "svm__class_weight": null
+      },
+      "f1_macro_validation": 0.7829143117304743
+    },
+    "SVM gaussien": {
+      "grilles": [
+        {
+          "svm__C": [
+            1,
+            10,
+            100
+          ],
+          "svm__gamma": [
+            0.001,
+            0.01,
+            0.1
+          ],
+          "svm__class_weight": [
+            null,
+            "balanced"
+          ]
+        },
+        {
+          "svm__C": [
+            100,
+            1000,
+            10000
+          ],
+          "svm__gamma": [
+            1e-05,
+            0.0001,
+            0.001
+          ],
+          "svm__class_weight": [
+            null
+          ]
+        }
+      ],
+      "reglages_retenus": {
+        "svm__C": 1000,
+        "svm__gamma": 0.0001,
+        "svm__class_weight": null
+      },
+      "f1_macro_validation": 0.7864306567862948
+    }
+  },
+  "f1_macro_test": {
+    "arbre": 0.7926215679571733,
+    "forêt aléatoire": 0.828031822728402,
+    "SVM": 0.8179800610602221,
+    "référence": 0.07000027014614907
+  },
+  "f1_macro_test_sans_wash_dishes": {
+    "arbre": 0.8831765366790927,
+    "forêt aléatoire": 0.9257218470810802,
+    "SVM": 0.9202275686927498
+  }
+}

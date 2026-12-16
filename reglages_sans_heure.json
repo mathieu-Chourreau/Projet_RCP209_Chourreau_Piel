@@ -1,0 +1,191 @@
+{
+  "attributs": 69,
+  "attributs_retires": [
+    "heure_sin",
+    "heure_cos"
+  ],
+  "activites": [
+    "Bed_to_Toilet",
+    "Eating",
+    "Enter_Home",
+    "Leave_Home",
+    "Meal_Preparation",
+    "Relax",
+    "Sleeping",
+    "Wash_Dishes",
+    "Work"
+  ],
+  "protocole": {
+    "validation": "TimeSeriesSplit(n_splits=5, gap=60)",
+    "score": "F1 macro sur les prédictions réunies des 5 découpages",
+    "normalisation": "StandardScaler dans un Pipeline, SVM seulement",
+    "random_state": 0,
+    "n_estimators": 200,
+    "bootstrap": "1000 tirages des jours de test, default_rng(0)"
+  },
+  "noyau_svm_retenu": "SVM gaussien",
+  "modeles": {
+    "arbre": {
+      "grilles": [
+        {
+          "max_depth": [
+            5,
+            10,
+            15,
+            20,
+            30,
+            null
+          ],
+          "min_samples_leaf": [
+            1,
+            2,
+            5,
+            10,
+            20
+          ],
+          "class_weight": [
+            null,
+            "balanced"
+          ]
+        }
+      ],
+      "reglages_retenus": {
+        "max_depth": 15,
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "f1_macro_validation": 0.773351597151112
+    },
+    "forêt aléatoire": {
+      "grilles": [
+        {
+          "max_features": [
+            "sqrt",
+            0.25,
+            0.5
+          ],
+          "min_samples_leaf": [
+            1,
+            2,
+            5
+          ],
+          "class_weight": [
+            null,
+            "balanced_subsample"
+          ]
+        },
+        {
+          "max_features": [
+            2,
+            4
+          ],
+          "min_samples_leaf": [
+            1,
+            2,
+            5
+          ],
+          "class_weight": [
+            null
+          ]
+        }
+      ],
+      "reglages_retenus": {
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "class_weight": null
+      },
+      "f1_macro_validation": 0.7884146146656434
+    },
+    "SVM linéaire": {
+      "grilles": [
+        {
+          "svm__C": [
+            0.01,
+            0.1,
+            1,
+            10,
+            100
+          ],
+          "svm__class_weight": [
+            null,
+            "balanced"
+          ]
+        }
+      ],
+      "reglages_retenus": {
+        "svm__C": 1,
+        "svm__class_weight": null
+      },
+      "f1_macro_validation": 0.7663030181207612
+    },
+    "SVM gaussien": {
+      "grilles": [
+        {
+          "svm__C": [
+            1,
+            10,
+            100
+          ],
+          "svm__gamma": [
+            0.001,
+            0.01,
+            0.1
+          ],
+          "svm__class_weight": [
+            null,
+            "balanced"
+          ]
+        },
+        {
+          "svm__C": [
+            100,
+            1000,
+            10000
+          ],
+          "svm__gamma": [
+            1e-05,
+            0.0001,
+            0.001
+          ],
+          "svm__class_weight": [
+            null
+          ]
+        }
+      ],
+      "reglages_retenus": {
+        "svm__C": 1000,
+        "svm__gamma": 0.0001,
+        "svm__class_weight": null
+      },
+      "f1_macro_validation": 0.7794907575991467
+    }
+  },
+  "f1_macro_test": {
+    "arbre": 0.8091017190409424,
+    "forêt aléatoire": 0.8204286916239177,
+    "SVM": 0.8173937524394415,
+    "référence": 0.07000027014614907
+  },
+  "f1_macro_test_sans_wash_dishes": {
+    "arbre": 0.9102394339210602,
+    "forêt aléatoire": 0.9229822780769075,
+    "SVM": 0.9195679714943716
+  },
+  "ecart_sans_moins_avec_heure": {
+    "arbre": {
+      "écart": 0.0164801510837691,
+      "bas (2,5 %)": -0.008700837802103505,
+      "haut (97,5 %)": 0.03881622574102836
+    },
+    "forêt aléatoire": {
+      "écart": -0.007603131104484295,
+      "bas (2,5 %)": -0.02276293289214392,
+      "haut (97,5 %)": 0.001261938520411689
+    },
+    "SVM": {
+      "écart": -0.0005863086207806845,
+      "bas (2,5 %)": -0.006918859407664848,
+      "haut (97,5 %)": 0.006491691481353473
+    }
+  }
+}
